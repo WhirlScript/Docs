@@ -8,12 +8,12 @@
     "preview": "vitepress preview"
   },
   "dependencies": {
-    "vitepress": "^1.0.0-rc.27",
+    "vitepress": "1.0.0-rc.27",
     "vue": "^3.3.9"
   },
   "devDependencies": {
-    "@types/markdown-it": "^13.0.6",
-    "@types/node": "^20.9.1",
+    "@types/markdown-it": "^13.0.7",
+    "@types/node": "^20.12.4",
     "markdown-it-mathjax3": "^4.3.2"
   },
   "pnpm": {
