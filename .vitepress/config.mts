@@ -90,12 +90,12 @@ export default defineConfig({
         },
 
         socialLinks: [
-            { icon: "github", link: "https://github.com/WhirlScript/Docs" }
+            { icon: "github", link: "https://github.com/WhirlScript" }
         ],
 
         footer: {
             message: "Released under the MIT License.",
-            copyright: "Copyright © 2019-present Bluemangoo"
+            copyright: "Copyright © 2024-present Bluemangoo"
         }
     }
 });
