@@ -29,4 +29,4 @@ For blocks of statements, you can specify them like this:
 }
 ```
 
-For more information about annotations, see [Annotation](/guide/getting-started/annotation).
+For more information about annotations, see [Annotation](../annotation).

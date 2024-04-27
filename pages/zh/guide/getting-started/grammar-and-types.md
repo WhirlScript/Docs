@@ -128,7 +128,7 @@ var aString: string = aNum;  // 得到 "1"。
 你只能将一个运行时量声明为最终量，而不能将编译期量声明为最终量。函数也一样。
 :::
 
-注解相关内容详见 [注解](/zh/guide/getting-started/annotation) 。
+注解相关内容详见 [注解](../annotation) 。
 
 ```whirlscript
 @final var g: string = "这是一个最终变量"; // 声明一个最终变量

@@ -20,18 +20,18 @@ WhirlScript's annotations are divided into two types: statement annotations and 
 The existing statement annotations include:
 
 | Annotation | Meaning                                                                            |
-| ---------- | ---------------------------------------------------------------------------------- |
+|------------|------------------------------------------------------------------------------------|
 | `@sh`      | The following statement or block will only be parsed when compiling to sh scripts  |
 | `@bat`     | The following statement or block will only be parsed when compiling to bat scripts |
 
-For the usage of `@sh` and `@bat`, see [Target Specification](/guide/getting-started/target-specify).
+For the usage of `@sh` and `@bat`, see [Target Specification](../target-specify).
 
 ## Declaration Annotations
 
 The existing declaration annotations include:
 
 | Annotation    | Meaning                                                                                                                                                    |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `@deprecated` | The following declaration has been deprecated.                                                                                                             |
 | `@final`      | The following declared variable or function is final, its name will not be modified in the compiled result.                                                |
 | `@env`        | The following declared variable is an environment variable. It needs to be declared as a constant.                                                         |

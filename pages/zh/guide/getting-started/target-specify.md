@@ -29,4 +29,4 @@ next:
 }
 ```
 
-注解相关内容详见 [注解](/zh/guide/getting-started/annotation) 。
+注解相关内容详见 [注解](../annotation) 。

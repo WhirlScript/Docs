@@ -4,6 +4,8 @@ import { nav as navZh, sidebar as sidebarZh } from "./locale/zh";
 import * as path from "path";
 
 export default defineConfig({
+    srcDir: "./pages",
+
     rewrites: {
         "index.md": "index.md",
         ":file(.*)/index.md": ":file/index.md",
@@ -48,7 +50,7 @@ export default defineConfig({
         }
     },
 
-    srcExclude: ["README.md"],
+    srcExclude: [],
 
     lastUpdated: false,
     cleanUrls: true,

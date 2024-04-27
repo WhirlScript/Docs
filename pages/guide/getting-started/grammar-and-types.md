@@ -124,12 +124,15 @@ Accessing an undeclared variable will cause an error.
 
 You can use the `@final` annotation to declare a final quantity or a function:
 
-```whirlscript
-@final var g: string = "This is a final variable"; // Declare a final variable
-
 :::warning ⚠️ Warning
 You can only declare a runtime quantity as a final quantity. The same as function.
 :::
+
+See [Annotations](../annotation) for more information about annotations.
+
+```whirlscript
+@final var g: string = "This is a final variable"; // Declare a final variable
+
 
 bat raw("echo %g%\n");  // Output g in bat.
 sh raw("echo $g\n");    // Output g in sh.
