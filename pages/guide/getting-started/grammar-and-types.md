@@ -120,18 +120,18 @@ For variables declared with the `var` statement, if no initial value is assigned
 
 Accessing an undeclared variable will cause an error.
 
-### Final Variables
+### No Mangling
 
-You can use the `@final` annotation to declare a final quantity or a function:
+You can use the `@noMangle` annotation to disable mangling:
 
 :::warning ⚠️ Warning
-You can only declare a runtime quantity as a final quantity. The same as function.
+You can only declare a runtime quantity no mangling. The same as function.
 :::
 
 See [Annotations](../annotation) for more information about annotations.
 
 ```whirlscript
-@final var g: string = "This is a final variable"; // Declare a final variable
+@noMangle var g: string = "I am g";
 
 
 bat raw("echo %g%\n");  // Output g in bat.
@@ -144,7 +144,7 @@ raw(`echo ${g}\n`);   // This does not need to judge the syntax environment, it 
 println(g); The built-in println function.
 ```
 
-Final quantities will not be modified identifiers after compilation. That is to say, you can directly call it in `raw` statements. But we recommend using template syntax to directly splice commands.
+You can directly call it in `raw` statements. But we recommend using template syntax to directly splice commands.
 
 ### Constants
 

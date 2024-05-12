@@ -33,7 +33,7 @@ The existing declaration annotations include:
 | Annotation    | Meaning                                                                                                                                                    |
 |---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `@deprecated` | The following declaration has been deprecated.                                                                                                             |
-| `@final`      | The following declared variable or function is final, its name will not be modified in the compiled result.                                                |
+| `@noMangle`      | The name name of following declared variable or function will not be mangled.                                                |
 | `@env`        | The following declared variable is an environment variable. It needs to be declared as a constant.                                                         |
 | `@editable`   | The following declared variable is editable, it will be placed at the top of the script after compilation to allow user editing.                           |
 | `@optional`   | The following declared variable or function is optional, if it is not used by non-optional parts of the code, it will not be added to the compiled output. |
