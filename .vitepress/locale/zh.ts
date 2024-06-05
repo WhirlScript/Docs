@@ -6,27 +6,6 @@ export function nav(): DefaultTheme.NavItem[] {
             text: "入门指南",
             link: "/zh/guide/introduction/what-is-whirlscript",
             activeMatch: "/zh/guide/"
-        },
-        {
-            text: "镜像",
-            items: [
-                {
-                    text: "GitHub Pages",
-                    link: "https://whirlscript.github.io"
-                },
-                {
-                    text: "Vercel",
-                    link: "https://whirlscript.vercel.app"
-                },
-                {
-                    text: "Cloudflare Pages",
-                    link: "https://whirlscript.pages.dev"
-                },
-                {
-                    text: "Zeabur (Beta)",
-                    link: "https://whirlscript.zeabur.app"
-                }
-            ]
         }
     ];
 }

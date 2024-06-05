@@ -72,7 +72,7 @@ export default defineConfig({
     },
 
     sitemap: {
-        hostname: "https://whirlsctipt.github.io/"
+        hostname: "https://whirlsctipt.org/"
     },
 
     /* prettier-ignore */
