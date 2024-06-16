@@ -28,7 +28,10 @@ export default defineConfig({
                 nav: navEn(),
                 sidebar: sidebarEn()
             },
-            head: [["meta", { name: "og:locale", content: "en" }]]
+            head: [
+                ["meta", { name: "og:locale", content: "en" }],
+                ["script", { defer: "true", src: "https://analytics.bluemangoo.net/script.js", "data-website-id":"b044d871-16b8-4ab0-a052-22df9af5aa4f" }]
+            ]
         },
         zh: {
             label: "简体中文",
