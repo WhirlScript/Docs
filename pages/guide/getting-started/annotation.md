@@ -38,5 +38,4 @@ The existing declaration annotations include:
 | `@editable`   | The following declared variable is editable, it will be placed at the top of the script after compilation to allow user editing.                           |
 | `@optional`   | The following declared variable or function is optional, if it is not used by non-optional parts of the code, it will not be added to the compiled output. |
 | `@noScope`    | The following declared **macro function** does not have its own scope.                                                                                     |
-| `@constexpr`  | The following declared **macro function** returns a compile-time constant (including macro constants and literals).                                        |
-| `@const`      | The following statement (such as **if**, **for**, **while**) will be expanded during compilation(if possible).                                             |
+| `@expand`     | The following statement (such as **if**, **for**, **while**) will be expanded during compilation(if possible).                                             |
