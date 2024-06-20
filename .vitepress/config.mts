@@ -1,7 +1,6 @@
 import { defineConfig } from "vitepress";
 import { nav as navEn, sidebar as sidebarEn } from "./locale/en";
 import { nav as navZh, sidebar as sidebarZh } from "./locale/zh";
-import * as path from "path";
 
 export default defineConfig({
     srcDir: "./pages",
@@ -30,7 +29,11 @@ export default defineConfig({
             },
             head: [
                 ["meta", { name: "og:locale", content: "en" }],
-                ["script", { defer: "true", src: "https://analytics.bluemangoo.net/script.js", "data-website-id":"b044d871-16b8-4ab0-a052-22df9af5aa4f" }]
+                ["script", {
+                    defer: "true",
+                    src: "https://analytics.bluemangoo.net/script.js",
+                    "data-website-id": "b044d871-16b8-4ab0-a052-22df9af5aa4f"
+                }]
             ]
         },
         zh: {
@@ -61,16 +64,7 @@ export default defineConfig({
     markdown: {
         math: true,
         languages: [
-            {
-                id: "whirlscript",
-                scopeName: "source.whirlscript",
-                displayName: "WhirlScript",
-                aliases: ["wrs"],
-                path: path.resolve(
-                    __dirname,
-                    "extension/languages/whirlscript.tmLanguage.json"
-                )
-            }
+            import("./extension/languages/whirlscript.tmLanguage.json")
         ]
     },
 
