@@ -1,13 +1,339 @@
 {
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
   "name": "whirlscript",
   "scopeName": "source.whirlscript",
   "displayName": "WhirlScript",
   "aliases": [
-    "wrs"
+    "wrs",
+    "WhirlScript"
   ],
   "fileTypes": [
     "wrs"
   ],
   "patterns": [
-  ]
+    { "include": "#comments" },
+    { "include": "#annotations" },
+    { "include": "#strings" },
+    { "include": "#imports" },
+    { "include": "#declarations" },
+    { "include": "#keywords" },
+    { "include": "#types" },
+    { "include": "#constants" },
+    { "include": "#builtins" },
+    { "include": "#namespace-prefix" },
+    { "include": "#function-call" },
+    { "include": "#property-access" },
+    { "include": "#operators" },
+    { "include": "#punctuation" }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.documentation.whirlscript",
+          "begin": "/\\*\\*(?!/)",
+          "end": "\\*/",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.comment.whirlscript" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.comment.whirlscript" }
+          },
+          "patterns": [
+            {
+              "name": "storage.type.class.jsdoc",
+              "match": "@[A-Za-z][A-Za-z0-9]*"
+            }
+          ]
+        },
+        {
+          "name": "comment.block.whirlscript",
+          "begin": "/\\*",
+          "end": "\\*/",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.comment.whirlscript" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.comment.whirlscript" }
+          }
+        },
+        {
+          "name": "comment.line.double-slash.whirlscript",
+          "match": "(//).*$",
+          "captures": {
+            "1": { "name": "punctuation.definition.comment.whirlscript" }
+          }
+        }
+      ]
+    },
+    "annotations": {
+      "patterns": [
+        {
+          "name": "storage.modifier.annotation.whirlscript",
+          "match": "(@)(sh|bat|deprecated|final|noMangle|env|editable|optional|noScope|constexpr|const|expand)\\b",
+          "captures": {
+            "1": { "name": "punctuation.definition.annotation.whirlscript" },
+            "2": { "name": "entity.name.function.decorator.builtin.whirlscript" }
+          }
+        },
+        {
+          "name": "meta.annotation.whirlscript",
+          "match": "(@)([A-Za-z][A-Za-z0-9]*(?:::[A-Za-z][A-Za-z0-9]*)*)",
+          "captures": {
+            "1": { "name": "punctuation.definition.annotation.whirlscript" },
+            "2": { "name": "entity.name.function.decorator.whirlscript" }
+          }
+        }
+      ]
+    },
+    "string-escapes": {
+      "patterns": [
+        {
+          "name": "constant.character.escape.whirlscript",
+          "match": "\\\\[\\\\nt'\"`$]"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.whirlscript",
+          "begin": "\"",
+          "end": "\"",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.whirlscript" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.whirlscript" }
+          },
+          "patterns": [
+            { "include": "#string-escapes" }
+          ]
+        },
+        {
+          "name": "string.quoted.single.whirlscript",
+          "begin": "'",
+          "end": "'",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.begin.whirlscript" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.end.whirlscript" }
+          },
+          "patterns": [
+            { "include": "#string-escapes" }
+          ]
+        },
+        {
+          "name": "string.template.whirlscript",
+          "begin": "`",
+          "end": "`",
+          "beginCaptures": {
+            "0": { "name": "punctuation.definition.string.template.begin.whirlscript" }
+          },
+          "endCaptures": {
+            "0": { "name": "punctuation.definition.string.template.end.whirlscript" }
+          },
+          "patterns": [
+            { "include": "#string-escapes" },
+            {
+              "name": "meta.template.expression.whirlscript",
+              "begin": "\\$\\{",
+              "end": "\\}",
+              "beginCaptures": {
+                "0": { "name": "punctuation.definition.template-expression.begin.whirlscript" }
+              },
+              "endCaptures": {
+                "0": { "name": "punctuation.definition.template-expression.end.whirlscript" }
+              },
+              "patterns": [
+                { "include": "$self" }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "imports": {
+      "patterns": [
+        {
+          "match": "\\b(using)\\s+(namespace)\\s+([A-Za-z][A-Za-z0-9]*(?:::[A-Za-z][A-Za-z0-9]*)*)",
+          "captures": {
+            "1": { "name": "keyword.control.using.whirlscript" },
+            "2": { "name": "storage.type.namespace.whirlscript" },
+            "3": { "name": "entity.name.namespace.whirlscript" }
+          }
+        },
+        {
+          "name": "keyword.control.import.whirlscript",
+          "match": "\\bimport\\b"
+        }
+      ]
+    },
+    "declarations": {
+      "patterns": [
+        {
+          "match": "\\b(namespace)\\s+([A-Za-z][A-Za-z0-9]*)",
+          "captures": {
+            "1": { "name": "storage.type.namespace.whirlscript" },
+            "2": { "name": "entity.name.namespace.whirlscript" }
+          }
+        },
+        {
+          "match": "\\b(struct)\\s+([A-Za-z][A-Za-z0-9]*)",
+          "captures": {
+            "1": { "name": "storage.type.struct.whirlscript" },
+            "2": { "name": "entity.name.type.struct.whirlscript" }
+          }
+        },
+        {
+          "match": "\\b(function)\\s+([A-Za-z][A-Za-z0-9]*)",
+          "captures": {
+            "1": { "name": "storage.type.function.whirlscript" },
+            "2": { "name": "entity.name.function.whirlscript" }
+          }
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.whirlscript",
+          "match": "\\b(if|else|for|while|break|continue|return)\\b"
+        },
+        {
+          "name": "keyword.operator.expression.as.whirlscript",
+          "match": "\\bas\\b"
+        },
+        {
+          "name": "storage.modifier.whirlscript",
+          "match": "\\b(macro|native)\\b"
+        },
+        {
+          "name": "storage.type.whirlscript",
+          "match": "\\b(var|const|function|struct|namespace)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "support.type.primitive.whirlscript",
+          "match": "\\b(int|string|boolean|void|command)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.language.boolean.whirlscript",
+          "match": "\\b(true|false)\\b"
+        },
+        {
+          "name": "constant.numeric.integer.whirlscript",
+          "match": "\\b[0-9]+\\b"
+        }
+      ]
+    },
+    "builtins": {
+      "patterns": [
+        {
+          "name": "support.function.builtin.whirlscript",
+          "match": "\\b(raw|exec|name|getOutput|pipe|toFile|toNewFile|arg|print|println)\\b(?=\\s*\\()"
+        }
+      ]
+    },
+    "namespace-prefix": {
+      "patterns": [
+        {
+          "match": "([A-Za-z][A-Za-z0-9]*)(::)",
+          "captures": {
+            "1": { "name": "entity.name.namespace.whirlscript" },
+            "2": { "name": "punctuation.accessor.namespace.whirlscript" }
+          }
+        }
+      ]
+    },
+    "function-call": {
+      "patterns": [
+        {
+          "match": "([A-Za-z][A-Za-z0-9]*)(?=\\s*\\()",
+          "captures": {
+            "1": { "name": "entity.name.function.whirlscript" }
+          }
+        }
+      ]
+    },
+    "property-access": {
+      "patterns": [
+        {
+          "match": "(\\.)([A-Za-z][A-Za-z0-9]*)",
+          "captures": {
+            "1": { "name": "punctuation.accessor.whirlscript" },
+            "2": { "name": "variable.other.property.whirlscript" }
+          }
+        }
+      ]
+    },
+    "operators": {
+      "patterns": [
+        {
+          "name": "keyword.operator.assignment.whirlscript",
+          "match": "<<=|>>=|\\+=|-=|\\*=|/=|%=|=(?!=)"
+        },
+        {
+          "name": "keyword.operator.comparison.whirlscript",
+          "match": "==|!=|<=|>=|<|>"
+        },
+        {
+          "name": "keyword.operator.logical.whirlscript",
+          "match": "&&|\\|\\||!"
+        },
+        {
+          "name": "keyword.operator.increment-decrement.whirlscript",
+          "match": "\\+\\+|--"
+        },
+        {
+          "name": "keyword.operator.bitwise.whirlscript",
+          "match": "<<|>>"
+        },
+        {
+          "name": "keyword.operator.arithmetic.whirlscript",
+          "match": "\\+|-|\\*|/|%"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.terminator.statement.whirlscript",
+          "match": ";"
+        },
+        {
+          "name": "punctuation.separator.comma.whirlscript",
+          "match": ","
+        },
+        {
+          "name": "punctuation.separator.colon.whirlscript",
+          "match": ":"
+        },
+        {
+          "name": "punctuation.section.parens.begin.whirlscript",
+          "match": "\\("
+        },
+        {
+          "name": "punctuation.section.parens.end.whirlscript",
+          "match": "\\)"
+        },
+        {
+          "name": "punctuation.section.braces.begin.whirlscript",
+          "match": "\\{"
+        },
+        {
+          "name": "punctuation.section.braces.end.whirlscript",
+          "match": "\\}"
+        }
+      ]
+    }
+  }
 }
